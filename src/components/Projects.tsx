@@ -15,7 +15,7 @@ function Projects() {
 
    const settings = {
       dots: false,
-      infinite: true,
+      infinite: false, // no cloned slides: avoids duplicate headings for screen readers and search engines
       slidesToShow: isMobile ? 1 : 2,
       slidesToScroll: 1,
       autoplay: false,

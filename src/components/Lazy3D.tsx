@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useMemo, useRef, useState, type ComponentType } from "react";
+import { Component, lazy, Suspense, useCallback, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { use3DEnabled, useIdleReady, useInView, useInteractionReady } from "../hooks/use3D";
 
 export interface Scene3DProps {
@@ -7,6 +7,27 @@ export interface Scene3DProps {
    /** False while the canvas is off-screen: the scene should stop rendering. */
    active: boolean;
 }
+
+/** 3D is decoration: if its chunk fails to load (e.g. a stale tab after a redeploy) or WebGL
+ *  is unavailable, render nothing and keep the poster instead of taking the whole page down. */
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+   state = { failed: false };
+   static getDerivedStateFromError() {
+      return { failed: true };
+   }
+   render() {
+      return this.state.failed ? null : this.props.children;
+   }
+}
+
+const Empty = () => null;
+
+/** Wraps a dynamic import so a failed chunk download resolves to an empty component. */
+export function safeLazy<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
+   return lazy(() => load().catch(() => ({ default: Empty as ComponentType<P> })));
+}
+
+export { SceneBoundary };
 
 interface Props {
    load: () => Promise<{ default: ComponentType<Scene3DProps> }>;
@@ -31,7 +52,7 @@ export default function Lazy3D({ load, poster, posterAlt, className = "", poster
    const near = useInView(ref, { rootMargin, once: true });
    const visible = useInView(ref);
    const [ready, setReady] = useState(false);
-   const Scene = useMemo(() => lazy(load), [load]);
+   const Scene = useMemo(() => safeLazy(load), [load]);
    const onReady = useCallback(() => setReady(true), []);
 
    const mount = enabled && idle && interacted && near;
@@ -46,9 +67,11 @@ export default function Lazy3D({ load, poster, posterAlt, className = "", poster
          />
          {mount && (
             <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
-               <Suspense fallback={null}>
-                  <Scene onReady={onReady} active={visible} />
-               </Suspense>
+               <SceneBoundary>
+                  <Suspense fallback={null}>
+                     <Scene onReady={onReady} active={visible} />
+                  </Suspense>
+               </SceneBoundary>
             </div>
          )}
       </div>

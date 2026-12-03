@@ -147,19 +147,6 @@ export const CV_PROJECTS: ProjectItem[] = [
       link: "https://sudastudio.app/",
    },
    {
-      id: "suda-learning",
-      thumb: "/suda.webp",
-      name: "SUDA Learning",
-      date: "Jul 2025 – Jan 2026",
-      description:
-         "Internal English-learning platform tailored for BTC clients, covering all four skills (listening, reading, writing and speaking) with AI-generated lessons and pronunciation assessment.",
-      role:
-         "Owned the front end: student lesson flows, dashboards and the admin console, AI lesson generation, pronunciation scoring with Azure Speech, and route-level error boundaries.",
-      technologies: "React, TypeScript, Redux Toolkit, TanStack Query, Ant Design, Tailwind CSS, Azure Speech SDK",
-      type: "web",
-      link: "https://suda.englishwing.com/",
-   },
-   {
       id: "five-second-story",
       thumb: "",
       name: "Today's 5-Second Story",
@@ -179,9 +166,24 @@ export const CV_PROJECTS: ProjectItem[] = [
       description:
          "Reward-points mall for Lucete academy students: students earn points in class and exchange them for products, campus staff approve exchanges, and head office manages products, stock and campuses.",
       role:
-         "Built the Expo student app (points wallet, history, product catalogue, notifications) shipped to production through EAS, the React admin console and mobile web, and NestJS features for exchange approval with rollback, refunds, stock control and per-campus filtering.",
+         "Built the Expo student app (points wallet, history, product catalogue, notifications) published on the App Store and Google Play through EAS, the React admin console and mobile web, and NestJS features for exchange approval with rollback, refunds, stock control and per-campus filtering.",
       technologies: "React Native (Expo), React, Redux Toolkit, Zustand, NestJS, TypeORM, PostgreSQL, Redis",
+      type: "app",
+      ios: "https://apps.apple.com/kr/app/id6758235469",
+      android: "https://play.google.com/store/apps/details?id=com.newsayabc.lucetepointmall",
+   },
+   {
+      id: "suda-learning",
+      thumb: "/suda.webp",
+      name: "SUDA Learning",
+      date: "Jul 2025 – Jan 2026",
+      description:
+         "Internal English-learning platform tailored for BTC clients, covering all four skills (listening, reading, writing and speaking) with AI-generated lessons and pronunciation assessment.",
+      role:
+         "Owned the front end: student lesson flows, dashboards and the admin console, AI lesson generation, pronunciation scoring with Azure Speech, and route-level error boundaries.",
+      technologies: "React, TypeScript, Redux Toolkit, TanStack Query, Ant Design, Tailwind CSS, Azure Speech SDK",
       type: "web",
+      link: "https://suda.englishwing.com/",
    },
    {
       id: "wing-platform",
@@ -218,7 +220,7 @@ export const CV_PROJECTS: ProjectItem[] = [
       role: "Set up the codebase, built the UI and integrated the backend APIs, including in-app purchases.",
       technologies: "React Native, Expo, Zustand, TanStack Query, React Navigation, In-App Purchase, Firebase",
       type: "app",
-      ios: "https://apps.apple.com/vn/app/newsay-abc/id6745933507?l=vi",
+      ios: "https://apps.apple.com/vn/app/newsay-kidz/id6749581739",
       android: "https://play.google.com/store/apps/details?id=com.englishwing.newsaykidz",
    },
    {
@@ -231,7 +233,7 @@ export const CV_PROJECTS: ProjectItem[] = [
       role: "Set up the codebase, built the app UI and the web version, and integrated the backend APIs, including in-app purchases.",
       technologies: "React Native, Expo, Zustand, TanStack Query, React Navigation, In-App Purchase, Firebase",
       type: "app",
-      ios: "https://apps.apple.com/vn/app/newsay-abc/id6745933507?l=vi",
+      ios: "https://apps.apple.com/vn/app/newsay-abc/id6745933507",
       android: "https://play.google.com/store/apps/details?id=com.englishwing.newsayabc",
    },
    {
