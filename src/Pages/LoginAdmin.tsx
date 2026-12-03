@@ -3,24 +3,22 @@ import { useNavigate } from "react-router-dom";
 import { login } from "../lib/adminAuth";
 
 function LoginAdmin() {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError("");
-    setTimeout(() => {
-      if (login(username, password)) {
-        navigate("/admin");
-      } else {
-        setError("Invalid credentials");
-        setLoading(false);
-      }
-    }, 400);
+    if (await login(email, password)) {
+      navigate("/admin");
+    } else {
+      setError("Invalid credentials");
+      setLoading(false);
+    }
   };
 
   return (
@@ -43,22 +41,25 @@ function LoginAdmin() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-[#9ca3af] text-sm mb-1.5 block">Username</label>
+              <label htmlFor="admin-email" className="text-[#9ca3af] text-sm mb-1.5 block">Email</label>
               <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                autoComplete="off"
+                id="admin-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="username"
                 className="w-full bg-[#1D232A] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-[#4b5563] focus:outline-none focus:border-[#FF5858]/60 transition-colors text-sm"
-                placeholder="Enter username"
+                placeholder="you@example.com"
                 required
               />
             </div>
 
             <div>
-              <label className="text-[#9ca3af] text-sm mb-1.5 block">Password</label>
+              <label htmlFor="admin-password" className="text-[#9ca3af] text-sm mb-1.5 block">Password</label>
               <input
+                id="admin-password"
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full bg-[#1D232A] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-[#4b5563] focus:outline-none focus:border-[#FF5858]/60 transition-colors text-sm"

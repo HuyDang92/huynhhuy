@@ -1,5 +1,6 @@
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { db } from "./firebase";
+// Reads go through Firestore's REST API (a plain fetch) so the public page doesn't ship the
+// ~300 KB Firestore SDK. Writes (admin only) lazy-load the SDK.
+import { CV_ABOUT, CV_EXPERIENCE, CV_PROJECTS, CV_SETTINGS, CV_SKILLS } from "./cvData";
 
 export interface AboutData {
    name: string;
@@ -58,24 +59,9 @@ export interface SettingsData {
    instagramUrl: string;
 }
 
-export const DEFAULT_ABOUT: AboutData = {
-   name: "",
-   bio: "",
-   location: "",
-   when: "",
-   storyDescription: "",
-   email: "",
-   resumeLink: "",
-};
+export const DEFAULT_ABOUT: AboutData = CV_ABOUT;
 
-export const DEFAULT_SKILLS: SkillsData = [
-   { id: "technical", label: "Technical", items: [] },
-   { id: "projectManagement", label: "Project Management", items: [] },
-   { id: "libraries", label: "Libraries", items: [] },
-   { id: "frameworks", label: "Frameworks", items: [] },
-   { id: "tools", label: "Tools", items: [] },
-   { id: "others", label: "Others", items: [] },
-];
+export const DEFAULT_SKILLS: SkillsData = CV_SKILLS;
 
 const OLD_LABELS: Record<string, string> = {
    technical: "Technical",
@@ -86,17 +72,10 @@ const OLD_LABELS: Record<string, string> = {
    others: "Others",
 };
 
-export const DEFAULT_PROJECTS: ProjectItem[] = [];
-export const DEFAULT_EXPERIENCE: ExperienceItem[] = [];
+export const DEFAULT_PROJECTS: ProjectItem[] = CV_PROJECTS;
+export const DEFAULT_EXPERIENCE: ExperienceItem[] = CV_EXPERIENCE;
 
-export const DEFAULT_SETTINGS: SettingsData = {
-   siteTitle: "",
-   contactEmail: "",
-   resumeLink: "",
-   githubUrl: "",
-   linkedinUrl: "",
-   instagramUrl: "",
-};
+export const DEFAULT_SETTINGS: SettingsData = CV_SETTINGS;
 
 function normalizeSkillItem(raw: unknown): SkillItem {
    if (typeof raw === "string") return { name: raw };
@@ -132,16 +111,53 @@ function normalizeSkills(raw: unknown): SkillsData {
 
 // ── Firestore helpers ──────────────────────────────────────────────────────────
 
+const PROJECT_ID = "portfolio-b9f1e";
+const REST_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/portfolio`;
+
+type RestValue = {
+   stringValue?: string;
+   booleanValue?: boolean;
+   integerValue?: string;
+   doubleValue?: number;
+   nullValue?: null;
+   arrayValue?: { values?: RestValue[] };
+   mapValue?: { fields?: Record<string, RestValue> };
+};
+
+function fromRest(v: RestValue): unknown {
+   if ("stringValue" in v) return v.stringValue;
+   if ("booleanValue" in v) return v.booleanValue;
+   if ("integerValue" in v) return Number(v.integerValue);
+   if ("doubleValue" in v) return v.doubleValue;
+   if ("arrayValue" in v) return (v.arrayValue?.values ?? []).map(fromRest);
+   if ("mapValue" in v) return fieldsToObject(v.mapValue?.fields);
+   return null;
+}
+
+function fieldsToObject(fields: Record<string, RestValue> = {}) {
+   return Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, fromRest(v)]));
+}
+
+/** Returns the document's data, or null when it doesn't exist. Throws on network errors. */
+async function fetchDoc(docId: string): Promise<Record<string, unknown> | null> {
+   const res = await fetch(`${REST_BASE}/${docId}`);
+   if (res.status === 404) return null;
+   if (!res.ok) throw new Error(`Firestore REST ${res.status}`);
+   const json = (await res.json()) as { fields?: Record<string, RestValue> };
+   return fieldsToObject(json.fields);
+}
+
 async function getDoc_<T>(docId: string, fallback: T): Promise<T> {
    try {
-      const snap = await getDoc(doc(db, "portfolio", docId));
-      return snap.exists() ? (snap.data() as T) : fallback;
+      const data = await fetchDoc(docId);
+      return data ? (data as T) : fallback;
    } catch {
       return fallback;
    }
 }
 
 async function setDoc_<T extends object>(docId: string, data: T): Promise<void> {
+   const [{ doc, setDoc }, { db }] = await Promise.all([import("firebase/firestore"), import("./firebase")]);
    await setDoc(doc(db, "portfolio", docId), data);
 }
 
@@ -150,8 +166,7 @@ export const setAbout = (data: AboutData) => setDoc_("about", data);
 
 export const getSkills = async (): Promise<SkillsData> => {
    try {
-      const snap = await getDoc(doc(db, "portfolio", "skills"));
-      const normalized = normalizeSkills(snap.exists() ? snap.data() : null);
+      const normalized = normalizeSkills(await fetchDoc("skills"));
       return normalized.sort((a, b) => {
          if (a.id === "technical" || a.label.toLowerCase() === "technical") return -1;
          if (b.id === "technical" || b.label.toLowerCase() === "technical") return 1;

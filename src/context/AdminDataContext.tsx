@@ -5,6 +5,7 @@ import {
   getAbout, getSkills, getExperience, getProjects, getSettings,
   setAbout, setSkills, setExperience, setProjects, setSettings,
 } from "../lib/portfolioData";
+import { CV_ABOUT, CV_EXPERIENCE, CV_PROJECTS, CV_SETTINGS, CV_SKILLS } from "../lib/cvData";
 
 interface AdminDataState {
   about: AboutData;
@@ -21,6 +22,7 @@ interface AdminDataState {
   saveExperience: (data: ExperienceItem[]) => Promise<void>;
   saveProjects: (data: ProjectItem[]) => Promise<void>;
   saveSettings: (data: SettingsData) => Promise<void>;
+  importFromCv: () => Promise<void>;
   setAboutLocal: (data: AboutData) => void;
   setSkillsLocal: (data: SkillsData) => void;
   setExperienceLocal: (data: ExperienceItem[]) => void;
@@ -81,6 +83,20 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
       saveExperience: (d) => withSave("experience", () => setExperience(d)),
       saveProjects: (d) => withSave("projects", () => setProjects(d)),
       saveSettings: (d) => withSave("settings", () => setSettings(d)),
+      importFromCv: () => withSave("cv", async () => {
+        await Promise.all([
+          setAbout(CV_ABOUT),
+          setSkills(CV_SKILLS),
+          setExperience(CV_EXPERIENCE),
+          setProjects(CV_PROJECTS),
+          setSettings(CV_SETTINGS),
+        ]);
+        setAboutState(CV_ABOUT);
+        setSkillsState(CV_SKILLS);
+        setExperienceState(CV_EXPERIENCE);
+        setProjectsState(CV_PROJECTS);
+        setSettingsState(CV_SETTINGS);
+      }),
       setAboutLocal: setAboutState,
       setSkillsLocal: setSkillsState,
       setExperienceLocal: setExperienceState,

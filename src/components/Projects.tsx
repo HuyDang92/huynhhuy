@@ -19,15 +19,15 @@ function Projects() {
       slidesToShow: isMobile ? 1 : 2,
       slidesToScroll: 1,
       autoplay: false,
-      nextArrow: <></>,
-      prevArrow: <></>,
+      arrows: false,
    };
 
    return (
       <div className="projects w-[95vw] lg:w-300  relative z-0 mx-auto mt-40">
-         <h1 className="lg:text-6xl text-4xl md:mb-20 mb-10">Projects</h1>
+         <h2 className="lg:text-6xl text-4xl md:mb-20 mb-10">Projects</h2>
          <div className="slider-container relative">
             <button
+               aria-label="Previous project"
                className="absolute -left-5 md:-left-16 top-1/2 -translate-y-1/2 z-10 text-[#49D1FF] hover:scale-110 duration-200 focus:outline-none"
                onClick={() => slider?.current?.slickPrev()}
             >
@@ -35,6 +35,7 @@ function Projects() {
             </button>
 
             <button
+               aria-label="Next project"
                className="absolute -right-5 md:-right-16 top-1/2 -translate-y-1/2 z-10 text-[#49D1FF] hover:scale-110 duration-200 focus:outline-none"
                onClick={() => slider?.current?.slickNext()}
             >
@@ -46,38 +47,44 @@ function Projects() {
                      <div className="flex flex-col gap-6">
                         {/* Image */}
                         <div className="rounded-xl bg-[#49D1FF] w-full max-w-[340px] p-2 shrink-0 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(73,209,255,0.6)]">
-                           <Image src={project?.thumb} className="w-full h-auto rounded-xl" alt="" />
+                           {project?.thumb ? (
+                              <Image src={project.thumb} className="w-full h-auto rounded-xl" alt={project.name} loading="lazy" />
+                           ) : (
+                              <div className="aspect-video w-full rounded-xl bg-linear-to-br from-[#0c0835] via-[#1b1260] to-[#49D1FF]/60 flex items-center justify-center p-4 text-center text-white text-xl">
+                                 {project?.name}
+                              </div>
+                           )}
                         </div>
                         
                         {/* Content */}
                         <div className="flex-1">
-                        <div className="md:text-5xl text-3xl text-[#49D1FF] mb-5">{project?.name}</div>
+                        <h3 className="md:text-5xl text-3xl text-[#49D1FF] mb-5">{project?.name}</h3>
                         <div>
-                           <h3 className="">Description</h3>
-                           <p className="font-sans font-semibold mb-4">{project?.description}</p>
-                           <h3 className="">Role</h3>
+                           <h4>Description</h4>
+                           <p className="font-sans font-semibold mb-4 whitespace-pre-line">{project?.description}</p>
+                           <h4>Role</h4>
                            <p className="font-sans font-semibold mb-4">{project?.role}</p>
-                           <h3 className="">Technologies Used</h3>
+                           <h4>Technologies Used</h4>
                            <p className="font-sans font-semibold mb-4">{project?.technologies}</p>
                         </div>
                         <div className="flex flex-wrap gap-4 items-center justify-start mt-4">
                            {project?.type === "app" && (
                               <>
                                  <a href={project?.ios} target="_blank">
-                                    <button className="p-3 w-40 border-4 border-[#49D1FF] hover:bg-transparent hover:text-[#49D1FF] duration-200 rounded-md bg-[#49D1FF] text-white focus:outline-none">
+                                    <button className="p-3 w-40 border-4 border-[#49D1FF] hover:bg-transparent hover:text-[#49D1FF] duration-200 rounded-md bg-[#49D1FF] text-[#050414] focus:outline-none">
                                        IOS
                                     </button>
                                  </a>
                                  <a href={project?.android} target="_blank">
-                                    <button className="p-3 w-40 border-4 border-[#49D1FF] hover:bg-transparent hover:text-[#49D1FF] duration-200 rounded-md bg-[#49D1FF] text-white focus:outline-none">
+                                    <button className="p-3 w-40 border-4 border-[#49D1FF] hover:bg-transparent hover:text-[#49D1FF] duration-200 rounded-md bg-[#49D1FF] text-[#050414] focus:outline-none">
                                        Android
                                     </button>
                                  </a>
                               </>
                            )}
-                           {project?.type === "web" && (
+                           {project?.type === "web" && project?.link && (
                               <a href={project?.link} target="_blank">
-                                 <button className="p-3 w-40 border-4 border-[#49D1FF] hover:bg-transparent hover:text-[#49D1FF] duration-200 rounded-md bg-[#49D1FF] text-white focus:outline-none">
+                                 <button className="p-3 w-40 border-4 border-[#49D1FF] hover:bg-transparent hover:text-[#49D1FF] duration-200 rounded-md bg-[#49D1FF] text-[#050414] focus:outline-none">
                                     Link
                                  </button>
                               </a>

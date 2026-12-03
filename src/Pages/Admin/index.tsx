@@ -28,22 +28,28 @@ function AdminShell() {
   const [activeTab, setActiveTab] = useState<Tab>("about");
   const [timeLeft, setTimeLeft] = useState(getSessionTimeLeft());
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const navigate = useNavigate();
   const { loading } = useAdminData();
 
   useEffect(() => {
-    if (!isAuthenticated()) { navigate("/login-admin"); return; }
+    let cancelled = false;
+    isAuthenticated().then((ok) => {
+      if (cancelled) return;
+      if (ok) setAuthChecked(true);
+      else logout().finally(() => navigate("/login-admin"));
+    });
     const interval = setInterval(() => {
       const t = getSessionTimeLeft();
       setTimeLeft(t);
-      if (t <= 0) { logout(); navigate("/login-admin"); }
+      if (t <= 0) logout().finally(() => navigate("/login-admin"));
     }, 1000);
-    return () => clearInterval(interval);
+    return () => { cancelled = true; clearInterval(interval); };
   }, [navigate]);
 
-  const handleLogout = () => { logout(); navigate("/login-admin"); };
+  const handleLogout = () => { logout().finally(() => navigate("/login-admin")); };
 
-  if (loading) {
+  if (loading || !authChecked) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center space-y-3">

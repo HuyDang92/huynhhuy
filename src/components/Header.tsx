@@ -36,12 +36,6 @@ const list = [
    },
    {
       id: 6,
-      name: "Interests",
-      icon: "bx:bx-heart",
-      idDiv: "interests",
-   },
-   {
-      id: 7,
       name: "Contact Me",
       icon: "bx:bx-mail-send",
       idDiv: "contact",
@@ -60,11 +54,11 @@ function Header() {
    return (
       <div className="w-full flex justify-center">
          <header className="h-[90px] w-[95vw] lg:max-w-[1400px] fixed top-0 left-0 right-0 z-50 mx-auto flex justify-between items-center">
-            <h1 style={{ textShadow: "0px 0px 2px #000" }} className="text-3xl">
+            <p style={{ textShadow: "0px 0px 2px #000" }} className="text-3xl">
                D.H.HUY
-            </h1>
+            </p>
             <label className="swap swap-rotate bg-white/30 p-1 rounded-lg">
-               <input onChange={toggleTheme} checked={theme === "dark"} type="checkbox" className="theme-controller" value="synthwave" />
+               <input aria-label="Toggle dark mode" onChange={toggleTheme} checked={theme === "dark"} type="checkbox" className="theme-controller" value="synthwave" />
 
                {/* sun icon */}
                <svg className="swap-off h-10 w-10 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

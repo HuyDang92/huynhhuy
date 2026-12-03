@@ -1,17 +1,8 @@
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+import { getApp, getApps, initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { firebaseConfig } from "./firebaseConfig";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAeEhSf4DwThw4tOCjuznx-pku5MidzrW0",
-  authDomain: "portfolio-b9f1e.firebaseapp.com",
-  projectId: "portfolio-b9f1e",
-  storageBucket: "portfolio-b9f1e.firebasestorage.app",
-  messagingSenderId: "93327671968",
-  appId: "1:93327671968:web:4c3bf27a1b6534e8b1bfc5",
-  measurementId: "G-XRWYQKZ0PP",
-};
-
-export const app = initializeApp(firebaseConfig);
-export const analytics = getAnalytics(app);
+export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const db = getFirestore(app);
+export const auth = getAuth(app);

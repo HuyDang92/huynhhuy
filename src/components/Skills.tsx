@@ -10,6 +10,11 @@ const ICON_MAP: Record<string, string> = {
    tools: "carbon:branch",
    projectManagement: "heroicons:cpu-chip-20-solid",
    others: "mdi:tag-plus",
+   frontend: "mingcute:code-fill",
+   backend: "iconoir:database-solid",
+   testingDevops: "carbon:branch",
+   practicesAi: "mdi:robot-outline",
+   languages: "mdi:translate",
 };
 
 const DEFAULT_ICON = "mdi:tag-plus";
@@ -31,7 +36,7 @@ function Skills() {
          {/* Left: Category Sidebar */}
          <div className="w-full md:w-5/12 lg:w-4/12 flex flex-col gap-3">
             <div className="mb-4">
-               <h3 className="text-xs uppercase tracking-[0.2em] dark:text-[#49D1FF] text-blue-600 font-bold">Categories</h3>
+               <p className="text-xs uppercase tracking-[0.2em] dark:text-[#49D1FF] text-blue-600 font-bold">Categories</p>
                <div className="h-[2px] w-12 bg-linear-to-r from-[#49D1FF] to-[#ec4899] mt-2" />
             </div>
             {skills.map((cat, idx) => {
@@ -62,7 +67,7 @@ function Skills() {
          <div className="flex-1 flex flex-col justify-between p-2 md:p-4 rounded-2xl">
             <div>
                <div className="flex justify-between items-end mb-6 border-b border-blue-200 dark:border-blue-500/20 pb-4">
-                  <h1 className="md:text-5xl text-3xl font-bold tracking-tight bg-linear-to-r from-[#49D1FF] via-blue-500 to-[#ec4899] bg-clip-text text-transparent">Skills</h1>
+                  <h2 className="md:text-5xl text-3xl font-bold tracking-tight bg-linear-to-r from-[#49D1FF] via-blue-500 to-[#ec4899] bg-clip-text text-transparent">Skills</h2>
                   <span className="text-xs font-['Bungee'] uppercase tracking-widest dark:text-[#49D1FF]/70 text-blue-600 font-semibold">
                      {activeCategory.items.length} items
                   </span>
@@ -122,7 +127,7 @@ function Skills() {
                                     }}
                                  />
                               )}
-                              <span className="capitalize">{skill.name}</span>
+                              <span>{skill.name}</span>
                            </motion.div>
                         ))}
                      </motion.div>

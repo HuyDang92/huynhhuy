@@ -8,7 +8,7 @@ function Experience() {
 
    return (
       <div id="experience" className="experience mt-28 w-[95vw] lg:w-300 relative mx-auto p-3 lg:p-8 flex flex-col items-center">
-         <h1 className="lg:text-6xl text-4xl mb-14 text-center">Work Experience</h1>
+         <h2 className="lg:text-6xl text-4xl mb-14 text-center">Work Experience</h2>
          
          <div className="relative w-full max-w-4xl">
             {/* Vertical timeline line */}
@@ -44,7 +44,7 @@ function Experience() {
                               <div className="text-sm text-blue-500 dark:text-blue-300 font-sans mb-3">
                                  {item.startDate} - {item.current ? "Present" : item.endDate}
                               </div>
-                              <p className="text-base text-blue-800/80 dark:text-white/70 font-sans leading-relaxed">{item.description}</p>
+                              <p className="text-base text-blue-800/80 dark:text-white/70 font-sans leading-relaxed whitespace-pre-line">{item.description}</p>
                            </div>
                         </div>
                      </div>
