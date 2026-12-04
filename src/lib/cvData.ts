@@ -11,25 +11,26 @@ const mono = (icon: string) => `https://api.iconify.design/${icon}.svg?color=${A
 export const CV_RESUME_PATH = "/CV_Fullstack_Developer_DangHuynhHuy.pdf";
 
 export const CV_HIGHLIGHTS = [
-   { value: "3+", label: "Years experience" },
+   { value: "3.5", label: "Years experience" },
    { value: "10+", label: "Web apps shipped" },
    { value: "5", label: "Mobile apps" },
-   { value: "10,000+", label: "Users" },
+   { value: "10,000+", label: "Platform users" },
 ];
 
 export const CV_ABOUT: AboutData = {
    name: "Dang Huynh Huy",
    bio:
-      "I'm a full-stack developer with 3+ years of experience building multi-tenant SaaS, AI-assisted and real-time products end to end — " +
-      "from React/Next.js and React Native clients to NestJS APIs on PostgreSQL. I've shipped 10+ web apps and 5 mobile apps " +
-      "(on the App Store, Google Play and for internal use) serving 10,000+ users. I work closely with BAs and designers, write automated tests (Playwright, Vitest) and ship through CI/CD. " +
+      "I'm a full-stack developer with 3.5 years of experience building web and mobile products end to end across education, e-commerce, " +
+      "management tools and subscription platforms. I've shipped 10+ web apps and 5 mobile apps for users in 5 countries, working across the React and " +
+      "Node.js ecosystem (React, Next.js, React Native, NestJS) with PostgreSQL and MongoDB, automated tests (Playwright, Vitest, Jest) and CI/CD. " +
+      "I bring AI into products through LLM-powered features, and into my workflow through AI coding agents. " +
       "If you want to talk about an opportunity, a product idea or just tech, I'd love to hear from you.",
    location: "Ho Chi Minh City, Vietnam",
    when: "2021 – Present",
    storyDescription:
       "I grew up in Long An and moved to Ho Chi Minh City to study Software Engineering at FPT Polytechnic (2021 – 2024), graduating with Honours (GPA 3.6/4.0). " +
       "I started as a front-end intern at FPT Polytechnic, building an internal platform used by students and teachers on every campus nationwide. " +
-      "In 2024 I joined EnglishWing, where I grew into a full-stack role — owning front ends, NestJS services and CI/CD for 10+ web apps and 5 mobile apps.",
+      "In January 2024 I joined EnglishWing, where I grew into a full-stack role — building front ends, NestJS services and CI/CD for 10+ web apps and 5 mobile apps.",
    email: "danghuynhhuy776@gmail.com",
    resumeLink: CV_RESUME_PATH,
 };
@@ -60,9 +61,10 @@ export const CV_SKILLS: SkillsData = [
          { name: "REST APIs", logoUrl: mono("mdi/api") },
          { name: "Prisma", logoUrl: mono("simple-icons/prisma") },
          { name: "PostgreSQL", logoUrl: logo("logos/postgresql") },
+         { name: "MongoDB", logoUrl: logo("logos/mongodb-icon") },
+         { name: "Redis", logoUrl: logo("logos/redis") },
          { name: "JWT Auth", logoUrl: mono("simple-icons/jsonwebtokens") },
          { name: "WebSocket (Socket.io)", logoUrl: mono("simple-icons/socketdotio") },
-         { name: "WebRTC", logoUrl: logo("logos/webrtc") },
          { name: "Firebase", logoUrl: logo("logos/firebase") },
          { name: "LLM APIs", logoUrl: mono("simple-icons/openai") },
       ],
@@ -73,6 +75,7 @@ export const CV_SKILLS: SkillsData = [
       items: [
          { name: "Playwright (E2E)", logoUrl: logo("logos/playwright") },
          { name: "Vitest", logoUrl: logo("logos/vitest") },
+         { name: "Jest", logoUrl: logo("logos/jest") },
          { name: "GitLab CI/CD", logoUrl: logo("logos/gitlab") },
          { name: "Docker", logoUrl: logo("logos/docker-icon") },
          { name: "DigitalOcean", logoUrl: logo("logos/digital-ocean-icon") },
@@ -84,12 +87,12 @@ export const CV_SKILLS: SkillsData = [
       id: "practicesAi",
       label: "Practices & AI",
       items: [
-         { name: "Clean Code", logoUrl: mono("mdi/code-braces") },
          { name: "OOP", logoUrl: mono("mdi/cube-outline") },
          { name: "Performance Optimisation", logoUrl: mono("mdi/speedometer") },
          { name: "Claude Code", logoUrl: logo("logos/claude-icon") },
          { name: "Cursor", logoUrl: mono("simple-icons/cursor") },
          { name: "MCP Workflows", logoUrl: mono("mdi/connection") },
+         { name: "Custom Agent Rules & Skills", logoUrl: mono("mdi/robot-outline") },
       ],
    },
    {
@@ -108,15 +111,15 @@ export const CV_EXPERIENCE: ExperienceItem[] = [
       company: "EnglishWing · Ho Chi Minh City",
       logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXL4aV__eAfmCs-CAlihutMsItPCzWpBtlL6BtkRLRBQ&s=10",
       role: "Full-stack Developer",
-      startDate: "Apr 2024",
+      startDate: "Jan 2024",
       endDate: "Present",
       current: true,
       description: [
-         "• Delivered 10+ web applications and 5 mobile apps (iOS and Android, store-published and internal) end to end, serving 10,000+ users.",
-         "• Built backend services and REST APIs with Node.js and NestJS for several full-stack projects: data modelling, authentication and web/mobile integration.",
-         "• Set up CI/CD pipelines for several web apps and wrote Playwright end-to-end tests for critical user flows, catching regressions before release.",
-         "• Defined front-end architecture, coding standards and reusable components across 10+ production projects; improved load time with lazy loading and code splitting.",
-         "• Worked with BAs and designers to turn requirements into scalable workflows and responsive UIs.",
+         "• Product Delivery: Shipped 5 React Native apps (App Store and Google Play) and 10+ React/Next.js web products, with 10,000+ users on the main platform.",
+         "• Quality & CI/CD: Set up automated testing (Jest, Vitest, Playwright) and CI/CD pipelines with Docker-based deployments.",
+         "• Performance: Made slow production websites fast by optimising API logic, lazy loading and code splitting.",
+         "• UX/UI & Collaboration: Designed UX/UI with BAs and designers, and proposed improvements to code quality and team workflow.",
+         "• AI Workflow: Brought AI coding agents (Claude Code, Cursor) into the team's workflow with custom rules, skills and MCP integrations.",
       ].join("\n"),
    },
    {
@@ -125,10 +128,16 @@ export const CV_EXPERIENCE: ExperienceItem[] = [
       logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr2qF-VSaMNEu0PiYdDK4yxOnhY0VB3e630EnZNmybCQ&s=10",
       role: "Frontend Developer",
       startDate: "Jun 2023",
-      endDate: "Feb 2024",
+      endDate: "Dec 2023",
       current: false,
       description:
-         "• Built the React front end of an internal web platform used by students and teachers across all FPT Polytechnic campuses nationwide; started as an intern and continued as a developer.",
+         [
+            "• Practice Workshop Management System, an internal platform used on all FPT Polytechnic campuses (React, TypeScript, RTK Query, Socket.io; front-end team of 5).",
+            "• Bootstrapped the front-end codebase from the first commit and designed its architecture, including role-based routing and navigation for 6 user roles.",
+            "• Built the core data-table component behind the platform's main management screens, with filtering and Excel import/export for bulk data.",
+            "• Delivered the RTK Query data layer and real-time notifications over Socket.io for users on every campus.",
+            "• Grew from intern to developer, working through pull requests and code review.",
+         ].join("\n"),
    },
 ];
 
@@ -141,7 +150,7 @@ export const CV_PROJECTS: ProjectItem[] = [
       description:
          "Multi-tenant, white-label e-learning platform: each channel is a branded learning portal with its own roster, lessons, quizzes and subscriptions.",
       role:
-         "Team of 2. Owned the front end: the Next.js student PWA (Toss Payments subscriptions, pronunciation scoring with Azure Speech, Google sign-in, web push, Vitest unit tests) and the React admin console. Built several NestJS backend modules and owned the CI/CD pipeline.",
+         "Team of 2. Owned the front end: the Next.js student PWA (Toss Payments subscriptions, pronunciation scoring with Azure Speech, Google sign-in, web push, Vitest unit tests) and the React admin console. Contributed NestJS backend modules and helped set up the CI/CD pipeline.",
       technologies: "Next.js, React 19, NestJS, Prisma, PostgreSQL, Vitest, Docker",
       type: "web",
       link: "https://sudastudio.app/",
@@ -154,7 +163,7 @@ export const CV_PROJECTS: ProjectItem[] = [
       description:
          'Mobile-first PWA for Korean academies: staff log daily "fact cards" and the director turns them, with weekly trend topics, into AI-drafted posts for NAVER, Instagram, Kakao and the website.',
       role:
-         "Built the NestJS REST API with JWT auth and role-based access, an LLM pipeline with schema-validated output and versioned prompts, web push, and a GitLab CI pipeline that builds Docker images and deploys to DigitalOcean.",
+         "Main developer. Designed and built the product end to end (React PWA, NestJS API, PostgreSQL schema, Docker and a GitLab CI pipeline deploying to DigitalOcean); built the AI content engine with weekly trend collection (Naver DataLab, Google Trends), prompt design and SEO/GEO evaluation criteria, plus per-client data isolation, idempotent submissions and schema-validated AI output.",
       technologies: "React 19, Vite PWA, NestJS, PostgreSQL, Prisma, Docker, GitLab CI",
       type: "web",
    },
@@ -286,7 +295,7 @@ export const CV_PROJECTS: ProjectItem[] = [
       id: "fpt-workshop",
       thumb: "/xth.webp",
       name: "FPT Polytechnic Hands-on Workshop",
-      date: "Jun 2023 – Feb 2024",
+      date: "Jun 2023 – Dec 2023",
       description:
          "Internal platform used by students and teachers across all FPT Polytechnic campuses nationwide to manage lecturer projects and student registration.",
       role: "Built the React front end: JWT authentication, real-time notifications, Redux Toolkit API layer and performance optimisation.",
