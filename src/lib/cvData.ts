@@ -272,7 +272,7 @@ export const CV_PROJECTS: ProjectItem[] = [
       id: "newsay-web",
       thumb: "",
       name: "Newsay Web",
-      date: "Nov 2023 – Present",
+      date: "",
       description:
          "English-through-news platform: students read news, listen to podcasts, watch YouTube lessons and comic strips and join discussions, with a dedicated kids area and a CMS for the content team.",
       role: "Built student, kids and admin features (news, podcast and comic-strip editors, discussions with a 3D avatar), plus bilingual EN/KO policy pages for the apps.",
@@ -283,7 +283,7 @@ export const CV_PROJECTS: ProjectItem[] = [
       id: "wing-writing",
       thumb: "/writing.webp",
       name: "Wing Writing",
-      date: "Aug 2023 – Present",
+      date: "",
       description:
          "Writing platform where students practise with AI feedback, create their own e-books and artwork, and stay motivated with points, a study room and a virtual pet room. A B2C version runs alongside the academy version.",
       role: "Set up the codebase and built most of the student front end across the original and remade versions: AI writing centre, e-book creator, points and pet room, JWT auth and socket integration.",
